@@ -34,31 +34,55 @@ def InsertDATA():
 def fetchDB():
     cur.execute("SELECT * FROM usersdata")
     rows = cur.fetchall()
-    print("ROW DETAIL ",rows)
+    # print("ROW DETAIL ",rows)
+    for row in rows:
+        print(row)
+
+    cur.execute("SELECT name , age , email , Address From usersdata")
+    rows = cur.fetchone()
+    print("NAME AND AGE ",rows)
+
+def SearchAge():
+    agesearch = int(input("Enter the age to search: "))
+    cur.execute("SELECT name, age, email, Address FROM usersdata WHERE age >= ?", (agesearch,))
+    rows = cur.fetchall()
+    if rows:
+        print("Users with age >= {}:".format(agesearch))
+        for row in rows:
+            print(row)
+    else:
+        print("No users found with  age >= {}".format(agesearch))
+    
+
+def Showtable():
+    cur.execute("SELECT * FROM usersdata ORDER BY age DESC  limit 2 ")
+    rows = cur.fetchall()
     for row in rows:
         print(row)
 
 def UpdateDB():
-    
-    search = input("Enter to update :  ")
+    search = input("Enter the name to search: ")
     cur.execute("SELECT * FROM usersdata WHERE name = ?", (search,))
-    
-
-    
-    
-
-
-    cur.execute("UPDATE usersdata SET name = ? WHERE id = ?", ("New Name"))
-            )
-    
-    
+    result = cur.fetchone()
+    if result:
+        print("Record found:", result)
+    else:
+        print("No record found with that name.")
+        return
+    user_id = result[0]
+    new_name = input("Enter the new name: ")
+    cur.execute("UPDATE usersdata SET name = ? WHERE id = ?", (new_name, user_id))
     conn.commit()
+    print(f"Record with ID {user_id} updated.")
 
 def Menu():
     print(""" Select 1 to build DB 
           Select 2 to fetch DB
-          Select 3 to exit
-          Select 4 to Insert DATA
+          Select 3 to Insert DATA
+          Select 4 to Exits
+          Select 5 to Update DATA
+          SELECT 6 to SEARCH AGE
+          SELECT 7 to SHOW TABLE
           """)
     choice = int(input("Enter your choice: "))
     if choice == 1:
@@ -69,6 +93,12 @@ def Menu():
         InsertDATA()
     elif choice == 4:
         exit()
+    elif choice == 5:
+        UpdateDB()
+    elif choice == 6:
+        SearchAge()
+    elif choice == 7:
+        Showtable()
     else:
         print("Invalid choice. Please try again.")
 
