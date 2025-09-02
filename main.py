@@ -10,13 +10,7 @@ cur = conn.cursor()
 def buildDB():
     cur.execute("""
     CREATE TABLE IF NOT EXISTS usersdata
-                ( id INTEGER PRIMARY KEY ,name TEXT , age INTEGER , email TEXT ,Address TEXT , phonenumber TEXT , password TEXT )
-                
-                
-                
-                
-                
-                
+                ( id INTEGER PRIMARY KEY ,name TEXT , age INTEGER , email TEXT ,Address TEXT , phonenumber TEXT , password TEXT )   
                 """ )
     conn.commit()
 
@@ -44,7 +38,21 @@ def fetchDB():
     for row in rows:
         print(row)
 
+def UpdateDB():
+    
+    search = input("Enter to update :  ")
+    cur.execute("SELECT * FROM usersdata WHERE name = ?", (search,))
+    
 
+    
+    
+
+
+    cur.execute("UPDATE usersdata SET name = ? WHERE id = ?", ("New Name"))
+            )
+    
+    
+    conn.commit()
 
 def Menu():
     print(""" Select 1 to build DB 
